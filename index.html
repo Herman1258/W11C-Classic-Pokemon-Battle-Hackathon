@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pokémon Battle Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Pokémon Battle Simulator</h1>
+    <p class="subtitle">Choose your Pokémon!</p>
+
+    <div id="resume-banner" class="banner hidden">
+      You have a battle in progress.
+      <a href="battle.html" class="btn">Resume Battle</a>
+    </div>
+
+    <div id="pokemon-options" class="card-row"></div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+  <script src="pokemon.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

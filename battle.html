@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Battle! | Pokémon Battle Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Battle!</h1>
+
+    <div class="arena">
+      <section class="fighter" id="enemy">
+        <h2 id="enemy-name"></h2>
+        <img id="enemy-img" alt="Enemy Pokémon">
+        <div class="hp-bar"><div id="enemy-hp-fill" class="hp-fill"></div></div>
+        <p id="enemy-hp-text"></p>
+      </section>
+
+      <section class="fighter" id="user">
+        <h2 id="user-name"></h2>
+        <img id="user-img" alt="Your Pokémon">
+        <div class="hp-bar"><div id="user-hp-fill" class="hp-fill"></div></div>
+        <p id="user-hp-text"></p>
+      </section>
+    </div>
+
+    <div id="attacks" class="attack-row"></div>
+
+    <div id="log" class="log"></div>
+
+    <div id="game-over" class="banner hidden">
+      <h2 id="winner-text"></h2>
+      <button id="new-battle" class="btn">New Battle</button>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/js-cookie@3.0.5/dist/js.cookie.min.js"></script>
+  <script src="pokemon.js"></script>
+  <script src="battle.js"></script>
+</body>
+</html>

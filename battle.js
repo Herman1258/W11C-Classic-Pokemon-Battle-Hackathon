@@ -11,6 +11,7 @@ if (!userPokemon || !computerPokemon) {
 let userCurrentHealth = Number(Cookies.get("userCurrentHealth"));
 let computerCurrentHealth = Number(Cookies.get("computerCurrentHealth"));
 let battleLog = JSON.parse(Cookies.get("battleLog") || "[]");
+let currentTurn = Cookies.get("currentTurn") || "user";
 let gameOver = false;
 
 const attacksDiv = document.querySelector("#attacks");
@@ -20,6 +21,7 @@ function saveState() {
   Cookies.set("userCurrentHealth", userCurrentHealth, { expires: 7 });
   Cookies.set("computerCurrentHealth", computerCurrentHealth, { expires: 7 });
   Cookies.set("battleLog", JSON.stringify(battleLog), { expires: 7 });
+  Cookies.set("currentTurn", currentTurn, { expires: 7 });
 }
 
 function updateHealthDisplay() {
@@ -86,7 +88,7 @@ function setAttacksDisabled(disabled) {
 }
 
 function userAttack(attack) {
-  if (gameOver) return;
+  if (gameOver || currentTurn !== "user") return;
 
   // 1. Computer health decreases
   computerCurrentHealth -= attack.damage;
@@ -100,6 +102,7 @@ function userAttack(attack) {
   }
 
   // 3. Otherwise the computer attacks (after a short pause)
+  currentTurn = "computer"; // saved in a cookie so a refresh cannot skip the computer's turn
   saveState();
   updateHealthDisplay();
   renderLog();
@@ -121,15 +124,18 @@ function computerAttack() {
     return;
   }
 
+  currentTurn = "user";
   saveState();
   updateHealthDisplay();
   renderLog();
   setAttacksDisabled(false);
 }
 
-function endGame(message) {
+function endGame(message, fromReload) {
   gameOver = true;
-  addLog(message);
+  if (!fromReload) {
+    addLog(message);
+  }
   saveState();
   updateHealthDisplay();
   renderLog();
@@ -144,6 +150,7 @@ function startNewBattle() {
   Cookies.remove("userCurrentHealth");
   Cookies.remove("computerCurrentHealth");
   Cookies.remove("battleLog");
+  Cookies.remove("currentTurn");
   window.location.href = "index.html";
 }
 
@@ -155,9 +162,13 @@ renderAttacks();
 updateHealthDisplay();
 renderLog();
 
-// If the saved battle was already finished, show the result again
+// If the saved battle was already finished, show the result again.
+// If the computer still owes a move (page refreshed mid-turn), let it attack now.
 if (userCurrentHealth <= 0) {
-  endGame(computerPokemon.name + " wins! 💀");
+  endGame(computerPokemon.name + " wins! 💀", true);
 } else if (computerCurrentHealth <= 0) {
-  endGame(userPokemon.name + " wins! 🎉");
+  endGame(userPokemon.name + " wins! 🎉", true);
+} else if (currentTurn === "computer") {
+  setAttacksDisabled(true);
+  setTimeout(computerAttack, 800);
 }

@@ -30,6 +30,7 @@ function selectPokemon(userPokemon) {
   Cookies.set("userCurrentHealth", userPokemon.health, { expires: 7 });
   Cookies.set("computerCurrentHealth", computerPokemon.health, { expires: 7 });
   Cookies.set("battleLog", JSON.stringify([]), { expires: 7 });
+  Cookies.set("currentTurn", "user", { expires: 7 });
 
   window.location.href = "battle.html";
 }
